@@ -20,16 +20,22 @@ public class FindLeaderElements {
      	int maxElement = list.get(list.size() - 1);
 		result.add(maxElement);
 		for (int i = list.size() - 2; i >= 0; i--) {
-			if (list.get(i) > result.get(result.size() - 1)) {
+			if (list.get(i) > maxElement) {
+				maxElement=list.get(i);
 				result.add(list.get(i));
 			}
 		}
 		return result;
 	}
+	
+	
 
+    
 	public static void main(String[] args) {
 		List<Integer> list = Arrays.asList(10, 7, 9, 3, 2, 4);
 		List<Integer> leaderElements = listOFindLeaderElements(list);
 		System.out.println("Leader elements are" + leaderElements);
+		
+	
 	}
 }
