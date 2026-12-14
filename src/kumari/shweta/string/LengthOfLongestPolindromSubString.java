@@ -4,7 +4,7 @@
  */
 package kumari.shweta.string;
 
-
+import java.util.stream.IntStream;
 public class LengthOfLongestPolindromSubString {
 
 	// First check String is polindrom or not
@@ -24,7 +24,6 @@ public class LengthOfLongestPolindromSubString {
 
 		return true;
 	}
-
 	/*
 	 * Brute force approach --Consider all substring and check is it polindrom If yes ,
 	 *check Is it longest polindrom TC -> O(N^3)
@@ -99,16 +98,52 @@ public class LengthOfLongestPolindromSubString {
 
 	}
 
+	
+	//Using java8 feature 
+	
+	public int longestPolindromV2(String str) {
+		
+		int N=str.length();
+		StringBuilder sb = new StringBuilder();
+		int  result=IntStream.range(0, N).map(i->expandPolindromv2(str, i, i, sb)).max().orElse(0);
+		
+		 int evenResult=IntStream.range(0, N-1).map(i->expandPolindromv2(str, i, i+1, sb)).max().orElse(0);
+		 result=Math.max(result, evenResult);
+		
+		System.out.println("Longest polindrom substring is    "+sb.toString());
+		
+		return result;
+	}
+	/**
+	 * @param str
+	 * @param i
+	 * @param i2
+	 * @param sb
+	 * @return
+	 */
+	 public int expandPolindromv2(String str, int left , int right, StringBuilder sb) {
+		
+		while(left>=0 && right<str.length() && str.charAt(left)==str.charAt(right)) {
+			left--;
+			right++;
+		}
+		int maxLen=right-left-1;
+		if(maxLen>sb.length()) {
+			sb.setLength(0);
+			sb.append(str.substring(left+1,right));
+		}
+		return maxLen;
+	}
+
 	public static void main(String[] args) {
 
 		// String str = "abb";
 		String str = "abacab";
 
 		LengthOfLongestPolindromSubString o = new LengthOfLongestPolindromSubString();
-
-		System.out.println("Longest polindrom length is " + o.longestPolidrom(str));
-
-		System.out.println("Longest polindrom aptimized is " + o.longestPolindromSubString(str));
+        System.out.println("Longest polindrom length is " + o.longestPolidrom(str));
+        System.out.println("Longest polindrom aptimized is " + o.longestPolindromSubString(str));
+		System.out.println("Longest polindrom using java stream  "+o.longestPolindromV2(str));
 
 	}
 
